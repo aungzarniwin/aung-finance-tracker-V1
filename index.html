@@ -4,476 +4,512 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aung Finance Tracker V3</title>
+<meta name="theme-color" content="#176b57">
+<title>Aung Finance Tracker Advanced V3</title>
 
 <style>
+:root{
+ --green:#176b57;
+ --green2:#21866d;
+ --bg:#f3f6f4;
+ --white:#fff;
+ --text:#24332d;
+ --muted:#718078;
+ --border:#e2e9e4;
+ --red:#c0392b;
+ --orange:#b7791f;
+ --blue:#2865a5;
+}
 *{box-sizing:border-box}
-
 body{
- margin:0;
- padding:15px;
- background:#f3f5f4;
- color:#26332f;
+ margin:0;background:var(--bg);color:var(--text);
  font-family:Arial,"Noto Sans Myanmar",sans-serif;
+ font-size:14px;
 }
-
-.container{
- max-width:1000px;
- margin:auto;
-}
-
+.container{max-width:1100px;margin:auto;padding:14px}
 .header{
- background:#176b57;
- color:white;
- padding:24px;
- border-radius:16px;
- margin-bottom:15px;
+ background:linear-gradient(130deg,#145744,#21866d);
+ color:white;padding:23px;border-radius:16px;
+ margin-bottom:14px;
 }
-
-.header h1{
- margin:0 0 8px;
- font-size:24px;
-}
-
+.header h1{margin:0 0 7px;font-size:23px}
+.header p{margin:0;opacity:.85}
 .card{
- background:white;
- padding:17px;
- border-radius:13px;
- margin-bottom:15px;
- border:1px solid #e4e9e6;
+ background:white;border:1px solid var(--border);
+ border-radius:13px;padding:16px;margin-bottom:14px;
 }
-
-h2{
- font-size:18px;
- margin:0 0 15px;
-}
-
-.dashboard{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
- margin-bottom:15px;
-}
-
+h2{font-size:17px;margin:0 0 14px}
+h3{font-size:15px;margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:12px;line-height:1.7;color:var(--muted)}
+.grid{display:grid;gap:10px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .metric{
- font-size:13px;
- color:#66736d;
+ background:#fff;border:1px solid var(--border);
+ border-radius:12px;padding:15px;min-width:0;
 }
-
-.value{
- font-size:20px;
- font-weight:bold;
- margin-top:8px;
+.metric-label{font-size:12px;color:var(--muted)}
+.metric-value{
+ font-size:19px;font-weight:bold;margin-top:8px;
  overflow-wrap:anywhere;
 }
-
-.green{color:#16845d}
-.red{color:#c0392b}
-.blue{color:#2457a7}
-
-label{
- display:block;
- font-size:13px;
- margin-bottom:6px;
+.green{color:var(--green2)}
+.red{color:var(--red)}
+.blue{color:var(--blue)}
+.orange{color:var(--orange)}
+label{display:block;font-size:12px;margin-bottom:6px;color:#56645d}
+input,select,textarea{
+ width:100%;padding:11px;border:1px solid #ccd8d0;
+ border-radius:8px;background:white;color:var(--text);
+ font-size:14px;min-width:0;
 }
-
-input,select{
- width:100%;
- padding:12px;
- border:1px solid #ccd5cf;
- border-radius:8px;
- font-size:15px;
- background:white;
-}
-
-.formgrid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:13px;
-}
-
-.full{
- grid-column:1/-1;
-}
-
+textarea{min-height:75px;resize:vertical}
 button{
- border:0;
- border-radius:8px;
- padding:12px 16px;
- background:#176b57;
- color:white;
- font-weight:bold;
- cursor:pointer;
+ padding:10px 14px;border:0;border-radius:8px;
+ background:var(--green);color:white;font-weight:bold;
+ cursor:pointer;font-size:13px;
 }
-
 button:active{opacity:.8}
-
-.secondary{
- background:#e9efeb;
- color:#26332f;
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-light{background:#eaf1ec;color:#263d32}
+.btn-red{background:#fff0ee;color:var(--red)}
+.btn-blue{background:#edf4fc;color:var(--blue)}
+.btn-orange{background:#fff5df;color:#8d5b08}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+.nav{
+ display:flex;gap:7px;overflow-x:auto;
+ padding:4px 0 12px;margin-bottom:4px;
 }
-
-.danger{
- background:#fff0ef;
- color:#bd3939;
- padding:8px;
-}
-
-.actions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:13px;
-}
-
+.nav button{white-space:nowrap;flex-shrink:0}
+.nav button.active{background:#263d32}
+.section{display:none}
+.section.active{display:block}
 .reminder{
- background:#fff8e7;
- border:1px solid #e7bd55;
+ background:#fff8e7;border:1px solid #e7c875;
+ color:#795315;border-radius:12px;padding:15px;margin-bottom:14px;
 }
-
-.reminder h2{color:#9a6500}
-
-.reminder p{
- line-height:1.8;
-}
-
-.reminder-main{
- font-size:19px;
- font-weight:bold;
- color:#8a4b08;
-}
-
-.reminder-tag{
- color:#176b57;
- font-weight:bold;
-}
-
+.reminder strong{font-size:16px}
 .progress{
- height:11px;
- background:#e8eeea;
- border-radius:20px;
- overflow:hidden;
- margin:12px 0;
+ height:10px;background:#e9efeb;border-radius:20px;
+ overflow:hidden;margin:9px 0;
 }
-
-.bar{
- height:100%;
- width:0%;
- background:#16845d;
- transition:.3s;
-}
-
-.tablewrap{
- overflow-x:auto;
-}
-
-table{
- width:100%;
- border-collapse:collapse;
- font-size:13px;
-}
-
+.bar{height:100%;background:var(--green2);width:0%;transition:.3s}
+.bar.warn{background:#d59b28}
+.bar.danger{background:var(--red)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{
- padding:11px 8px;
- border-bottom:1px solid #e5e9e6;
- text-align:left;
+ padding:10px 8px;border-bottom:1px solid var(--border);
+ text-align:left;vertical-align:middle;
 }
-
-th{background:#f6f8f6}
-
-.right{
- text-align:right;
- white-space:nowrap;
+th{background:#f6f8f6;white-space:nowrap}
+.right{text-align:right;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:22px}
+.pill{
+ display:inline-block;padding:4px 8px;border-radius:20px;
+ background:#edf2ee;font-size:11px;
 }
-
-.empty{
- text-align:center;
- padding:22px;
- color:#7a8580;
+.pill.green{background:#e6f5ed}
+.pill.red{background:#fff0ee}
+.pill.orange{background:#fff5df}
+.budget-row{padding:12px 0;border-bottom:1px solid var(--border)}
+.budget-row:last-child{border:0}
+.budget-head{display:flex;justify-content:space-between;gap:8px}
+.report-line{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:9px 0;border-bottom:1px solid var(--border);
 }
-
-.small{
- font-size:12px;
- color:#718078;
- line-height:1.7;
+.notice{padding:12px;border-radius:9px;background:#f3f7f4;margin:10px 0}
+.footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
+.hidden{display:none!important}
+@media(max-width:700px){
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .container{padding:9px}
+ .header h1{font-size:20px}
 }
-
-.footer{
- text-align:center;
- color:#7a8580;
- font-size:12px;
- padding:15px;
-}
-
-@media(max-width:600px){
- body{padding:10px}
- .header h1{font-size:21px}
- .formgrid{grid-template-columns:1fr}
+@media(max-width:430px){
+ .form-grid{grid-template-columns:1fr}
  .full{grid-column:auto}
- .dashboard{grid-template-columns:1fr 1fr}
- .value{font-size:17px}
+ .metric-value{font-size:16px}
+ .card{padding:13px}
+}
+@media print{
+ body{background:white;font-size:11px}
+ .container{max-width:none;padding:0}
+ .no-print,.nav,button,form,input,select,textarea{display:none!important}
+ .section{display:block!important;page-break-inside:avoid}
+ .card,.metric{break-inside:avoid;box-shadow:none}
+ .header{background:#176b57!important;color:white!important}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<!-- HEADER -->
-<div class="header">
+<header class="header">
  <h1>💰 Aung Finance Tracker</h1>
- <div>Daily Income • Expense • Saving</div>
- <p>ငွေကြေးကို စနစ်တကျ စီမံခန့်ခွဲပါ</p>
+ <p>Advanced Personal Financial Management System</p>
+ <p style="margin-top:9px;font-size:12px">Manage Money • Control Expenses • Build Your Future</p>
+</header>
+
+<div class="reminder">
+ <strong>⚠️ FINANCIAL REMINDER</strong>
+ <p style="font-size:18px;font-weight:bold;margin:9px 0">
+  မလိုအပ်တာတွေ မဝယ်ရန်
+ </p>
+ ဝယ်ယူမီ နှစ်ကြိမ်စဉ်းစားပါ။ မလိုအပ်သော အသုံးစရိတ်ကို လျှော့ချပြီး မိသားစုအနာဂတ်အတွက် ငွေစုပါ။
+ <p style="font-weight:bold;margin-bottom:0">THINK BEFORE YOU BUY – SAVE BEFORE YOU SPEND!</p>
 </div>
 
-<!-- FINANCIAL REMINDER -->
-<div class="card reminder">
- <h2>⚠️ Financial Reminder</h2>
-
- <p class="reminder-main">
- မလိုအပ်တာတွေ မဝယ်ရန်
- </p>
-
- <p>
- ဝယ်ယူမည့်ပစ္စည်းတိုင်းကို အမှန်တကယ်လိုအပ်သလား
- ပြန်စဉ်းစားပါ။ မလိုအပ်သော အသုံးစရိတ်များကို
- လျှော့ချပြီး မိသားစုအနာဂတ်အတွက် ငွေစုဆောင်းပါ။
- </p>
-
- <p class="reminder-tag">
- THINK BEFORE YOU BUY – SAVE BEFORE YOU SPEND!
- </p>
+<div class="no-print">
+ <div class="nav">
+  <button class="active" data-tab="dashboard">Dashboard</button>
+  <button data-tab="transactions">Transactions</button>
+  <button data-tab="budgets">Budget Alert</button>
+  <button data-tab="debts">Debt Management</button>
+  <button data-tab="reports">Monthly Report</button>
+  <button data-tab="settings">Settings & Backup</button>
+ </div>
 </div>
 
 <!-- DASHBOARD -->
-<div class="dashboard">
+<section class="section active" id="dashboard">
 
- <div class="card">
-  <div class="metric">စုစုပေါင်း ဝင်ငွေ</div>
-  <div class="value green" id="incomeTotal">0 ကျပ်</div>
+ <div class="card no-print">
+  <div class="form-grid">
+   <div>
+    <label>ကြည့်ရှုမည့်လ</label>
+    <input type="month" id="dashMonth">
+   </div>
+   <div>
+    <label>လစဉ်စုငွေ Target (ကျပ်)</label>
+    <input type="number" id="savingGoal" min="0" value="500000">
+   </div>
+  </div>
+ </div>
+
+ <div class="grid grid4">
+  <div class="metric">
+   <div class="metric-label">စုစုပေါင်း ဝင်ငွေ</div>
+   <div class="metric-value green" id="dIncome">0</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">အသုံးစရိတ်</div>
+   <div class="metric-value red" id="dExpense">0</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">စုငွေ</div>
+   <div class="metric-value blue" id="dSaving">0</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">လက်ကျန်ငွေ</div>
+   <div class="metric-value" id="dBalance">0</div>
+  </div>
  </div>
 
  <div class="card">
-  <div class="metric">စုစုပေါင်း အသုံးစရိတ်</div>
-  <div class="value red" id="expenseTotal">0 ကျပ်</div>
+  <h2>🎯 Monthly Saving Goal</h2>
+  <div id="savingProgressText"></div>
+  <div class="progress"><div class="bar" id="savingBar"></div></div>
  </div>
 
  <div class="card">
-  <div class="metric">စုစုပေါင်း စုငွေ</div>
-  <div class="value blue" id="savingTotal">0 ကျပ်</div>
+  <h2>📊 Monthly Financial Summary</h2>
+  <div id="dashSummary"></div>
  </div>
 
  <div class="card">
-  <div class="metric">လက်ကျန်ငွေ</div>
-  <div class="value" id="balance">0 ကျပ်</div>
+  <h2>⚠️ Budget Warning</h2>
+  <div id="dashWarnings"></div>
  </div>
 
-</div>
-
-<!-- ADD TRANSACTION -->
-<div class="card">
-
-<h2>➕ နေ့စဉ် ငွေစာရင်း Add လုပ်ရန်</h2>
-
-<form id="entryForm">
-
-<div class="formgrid">
-
- <div>
-  <label>နေ့စွဲ</label>
-  <input type="date" id="date" required>
+ <div class="card">
+  <h2>🧾 Recent Transactions</h2>
+  <div class="table-wrap">
+   <table>
+    <thead><tr>
+     <th>Date</th><th>Type</th><th>Category</th>
+     <th class="right">Amount</th>
+    </tr></thead>
+    <tbody id="recentRows"></tbody>
+   </table>
+  </div>
  </div>
 
- <div>
-  <label>စာရင်းအမျိုးအစား</label>
-  <select id="type">
-   <option value="expense">အသုံးစရိတ်</option>
-   <option value="income">ဝင်ငွေ</option>
-   <option value="saving">စုငွေ</option>
-  </select>
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="section" id="transactions">
+
+ <div class="card">
+  <h2>➕ Add Transaction</h2>
+
+  <form id="txForm">
+   <input type="hidden" id="editId">
+
+   <div class="form-grid">
+    <div>
+     <label>နေ့စွဲ</label>
+     <input type="date" id="txDate" required>
+    </div>
+    <div>
+     <label>စာရင်းအမျိုးအစား</label>
+     <select id="txType">
+      <option value="expense">အသုံးစရိတ်</option>
+      <option value="income">ဝင်ငွေ</option>
+      <option value="saving">စုငွေ</option>
+     </select>
+    </div>
+    <div>
+     <label>အမျိုးအစားခွဲ</label>
+     <select id="txCategory"></select>
+    </div>
+    <div>
+     <label>ငွေပမာဏ (ကျပ်)</label>
+     <input type="number" id="txAmount" min="1" step="1" required placeholder="ဥပမာ 3000">
+    </div>
+    <div>
+     <label>ငွေပေးချေမှုနည်းလမ်း</label>
+     <select id="txMethod">
+      <option>Cash</option>
+      <option>Mobile Banking</option>
+      <option>Bank Transfer</option>
+      <option>Other</option>
+     </select>
+    </div>
+    <div>
+     <label>မှတ်ချက်</label>
+     <input type="text" id="txNote" placeholder="ဥပမာ - မနက်စာ">
+    </div>
+   </div>
+
+   <div class="actions">
+    <button type="submit" id="txSubmit">＋ Add Transaction</button>
+    <button type="button" class="btn-light" id="cancelEdit">Cancel Edit</button>
+   </div>
+  </form>
+  <p class="small">အသုံးစရိတ်ထည့်သွင်းတိုင်း မလိုအပ်သော ဝယ်ယူမှုဖြစ်နိုင်ခြင်းကို သတိပေးပါမည်။</p>
  </div>
 
- <div>
-  <label>အမျိုးအစားခွဲ</label>
-  <select id="category"></select>
+ <div class="card">
+  <h2>📋 Transaction History</h2>
+  <div class="form-grid no-print">
+   <div>
+    <label>လအလိုက်</label>
+    <input type="month" id="txMonth">
+   </div>
+   <div>
+    <label>အမျိုးအစား</label>
+    <select id="txFilter">
+     <option value="all">အားလုံး</option>
+     <option value="income">ဝင်ငွေ</option>
+     <option value="expense">အသုံးစရိတ်</option>
+     <option value="saving">စုငွေ</option>
+    </select>
+   </div>
+   <div class="full">
+    <label>ရှာဖွေရန်</label>
+    <input id="txSearch" placeholder="မှတ်ချက်၊ Category ဖြင့်ရှာရန်">
+   </div>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr>
+     <th>နေ့စွဲ</th><th>အမျိုးအစား</th><th>Category / Note</th>
+     <th class="right">Amount</th><th class="no-print">လုပ်ဆောင်ချက်</th>
+    </tr></thead>
+    <tbody id="txRows"></tbody>
+   </table>
+  </div>
+  <div id="txEmpty" class="empty">စာရင်းမရှိသေးပါ</div>
  </div>
 
- <div>
-  <label>ငွေပမာဏ (ကျပ်)</label>
-  <input type="number" id="amount"
-   min="1" step="1"
-   placeholder="ဥပမာ 3000" required>
+</section>
+
+<!-- BUDGETS -->
+<section class="section" id="budgets">
+
+ <div class="card">
+  <h2>🎯 Monthly Category Budget</h2>
+  <p class="small">Category တစ်ခုချင်းစီအတွက် အသုံးစရိတ် Budget သတ်မှတ်ပါ။ သတ်မှတ်ပမာဏနီးလာပါက သတိပေးပါမည်။</p>
+
+  <form id="budgetForm">
+   <div class="form-grid">
+    <div>
+     <label>Category</label>
+     <select id="budgetCategory"></select>
+    </div>
+    <div>
+     <label>Budget Amount (ကျပ်)</label>
+     <input type="number" id="budgetAmount" min="0" required>
+    </div>
+   </div>
+   <div class="actions">
+    <button type="submit">Save Budget</button>
+   </div>
+  </form>
  </div>
 
- <div class="full">
-  <label>မှတ်ချက်</label>
-  <input type="text" id="note"
-   placeholder="ဥပမာ - မနက်စာ၊ ဆီဖိုး၊ လစာ">
+ <div class="card">
+  <h2>📊 Budget Performance</h2>
+  <div id="budgetList"></div>
  </div>
 
-</div>
+</section>
 
-<div class="actions">
- <button type="submit">＋ Add Transaction</button>
- <button type="reset" class="secondary">ရှင်းလင်းရန်</button>
-</div>
+<!-- DEBTS -->
+<section class="section" id="debts">
 
-</form>
-
-<p class="small">
-မနက်စာ၊ နေ့လယ်စာ၊ ညစာ၊ ဆီဖိုး စသည်တို့ကို
-တစ်ခုချင်းစီ Add လုပ်နိုင်ပါတယ်။
-</p>
-
-</div>
-
-<!-- MONTHLY GOAL -->
-<div class="card">
-
-<h2>🎯 လစဉ် စုငွေရည်မှန်းချက်</h2>
-
-<div class="formgrid">
-
- <div>
-  <label>စုငွေ Target (ကျပ်)</label>
-  <input type="number" id="goal" value="500000" min="0">
+ <div class="card">
+  <h2>➕ Add Debt Record</h2>
+  <form id="debtForm">
+   <input type="hidden" id="debtEditId">
+   <div class="form-grid">
+    <div>
+     <label>အကြွေးအမျိုးအစား</label>
+     <select id="debtType">
+      <option value="owed">ကိုယ်ပြန်ဆပ်ရန်ရှိသော အကြွေး</option>
+      <option value="receivable">ကိုယ်ပြန်ရရန်ရှိသော အကြွေး</option>
+     </select>
+    </div>
+    <div>
+     <label>လူအမည် / အဖွဲ့အစည်း</label>
+     <input id="debtPerson" required placeholder="အမည်">
+    </div>
+    <div>
+     <label>အကြွေးပမာဏ (ကျပ်)</label>
+     <input type="number" id="debtAmount" min="1" required>
+    </div>
+    <div>
+     <label>သတ်မှတ်ရက်</label>
+     <input type="date" id="debtDue">
+    </div>
+    <div class="full">
+     <label>မှတ်ချက်</label>
+     <input id="debtNote" placeholder="အကြွေးအကြောင်း">
+    </div>
+   </div>
+   <div class="actions">
+    <button type="submit">Save Debt</button>
+    <button type="button" class="btn-light" id="cancelDebtEdit">Cancel</button>
+   </div>
+  </form>
  </div>
 
- <div>
-  <label>ကြည့်ရှုမည့်လ</label>
-  <input type="month" id="month">
+ <div class="grid grid2">
+  <div class="metric">
+   <div class="metric-label">ပြန်ဆပ်ရန် ကျန်ရှိသော အကြွေး</div>
+   <div class="metric-value red" id="debtOwedTotal">0</div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">ပြန်ရရန် ကျန်ရှိသော ငွေ</div>
+   <div class="metric-value green" id="debtReceiveTotal">0</div>
+  </div>
  </div>
 
-</div>
-
-<div class="progress">
- <div class="bar" id="goalBar"></div>
-</div>
-
-<div id="goalText" class="small"></div>
-
-</div>
-
-<!-- RECORDS -->
-<div class="card">
-
-<h2>📋 ငွေစာရင်းမှတ်တမ်း</h2>
-
-<div class="formgrid">
-
- <div>
-  <label>အမျိုးအစား စစ်ရန်</label>
-  <select id="filter">
-   <option value="all">အားလုံး</option>
-   <option value="income">ဝင်ငွေ</option>
-   <option value="expense">အသုံးစရိတ်</option>
-   <option value="saving">စုငွေ</option>
-  </select>
+ <div class="card">
+  <h2>📒 Debt Records</h2>
+  <div class="table-wrap">
+   <table>
+    <thead><tr>
+     <th>အမျိုးအစား</th><th>အမည်</th><th>စုစုပေါင်း</th>
+     <th>ကျန်ငွေ</th><th>Due Date</th><th class="no-print">Action</th>
+    </tr></thead>
+    <tbody id="debtRows"></tbody>
+   </table>
+  </div>
+  <div id="debtEmpty" class="empty">အကြွေးစာရင်းမရှိသေးပါ</div>
  </div>
 
- <div>
-  <label>ရှာဖွေရန်</label>
-  <input id="search" placeholder="မှတ်ချက်ဖြင့် ရှာရန်">
+</section>
+
+<!-- REPORTS -->
+<section class="section" id="reports">
+
+ <div class="card no-print">
+  <h2>📅 Monthly Report</h2>
+  <label>Report Month</label>
+  <input type="month" id="reportMonth">
+  <div class="actions">
+   <button id="makeReport">Generate Report</button>
+   <button class="btn-blue" id="pdfExport">🖨 PDF Export / Print</button>
+  </div>
  </div>
 
-</div>
+ <div id="reportContent" class="card">
+  <h2>Aung Finance – Monthly Financial Report</h2>
+  <div id="reportResult">လကိုရွေးပြီး Generate Report နှိပ်ပါ။</div>
+ </div>
 
-<div class="tablewrap">
-<table>
+</section>
 
-<thead>
-<tr>
- <th>နေ့စွဲ</th>
- <th>အမျိုးအစား</th>
- <th>မှတ်ချက်</th>
- <th class="right">ငွေပမာဏ</th>
- <th>ဖျက်ရန်</th>
-</tr>
-</thead>
+<!-- SETTINGS -->
+<section class="section" id="settings">
 
-<tbody id="records"></tbody>
+ <div class="card">
+  <h2>⚙️ Financial Settings</h2>
+  <div class="form-grid">
+   <div>
+    <label>လစဉ်ဝင်ငွေ ရည်မှန်းချက်</label>
+    <input type="number" id="incomeGoal" min="0" value="1500000">
+   </div>
+   <div>
+    <label>လစဉ်စုငွေ Target</label>
+    <input type="number" id="settingSavingGoal" min="0" value="500000">
+   </div>
+  </div>
+  <div class="actions">
+   <button id="saveSettings">Save Settings</button>
+  </div>
+ </div>
 
-</table>
-</div>
+ <div class="card">
+  <h2>💾 Backup & Restore</h2>
+  <p class="small">ဖုန်း သို့မဟုတ် Browser ပြောင်းလဲမည်ဆိုပါက Backup လုပ်ထားပါ။</p>
+  <div class="actions">
+   <button id="backupBtn">Download JSON Backup</button>
+   <button class="btn-light" id="restoreBtn">Restore Backup</button>
+   <button class="btn-blue" id="csvAllBtn">Export All CSV</button>
+   <input type="file" id="restoreFile" accept=".json" hidden>
+  </div>
+ </div>
 
-<div id="empty" class="empty">
-စာရင်းမရှိသေးပါ
-</div>
+ <div class="card">
+  <h2>🔐 Data & Privacy</h2>
+  <div class="notice">
+   <strong>Local Storage Mode</strong>
+   <p class="small">သင့်စာရင်းများကို လက်ရှိ Browser ထဲတွင်သာ သိမ်းဆည်းထားသည်။ Internet Cloud Sync မပါဝင်သေးပါ။ Browser Data ရှင်းလင်းခြင်း သို့မဟုတ် Device ပြောင်းခြင်းမပြုမီ Backup လုပ်ပါ။</p>
+  </div>
+  <button class="btn-red" id="clearAll">Delete All Data</button>
+ </div>
 
-<div class="actions">
- <button class="secondary" id="csv">CSV Export</button>
- <button class="secondary" id="backup">JSON Backup</button>
- <button class="secondary" id="restore">Backup ပြန်ထည့်ရန်</button>
- <input type="file" id="file" accept=".json" hidden>
-</div>
-
-</div>
+</section>
 
 <div class="footer">
- Aung Finance Tracker V3<br>
- Manage Money • Build Your Future
+ Aung Finance Tracker Advanced V3<br>
+ Your Money. Your Plan. Your Future.
 </div>
 
 </div>
 
 <script>
+"use strict";
 
-// =================================
-// 1. STORAGE
-// =================================
+// ========================================
+// 1. STORAGE & DEFAULT DATA
+// ========================================
 
 const $ = id => document.getElementById(id);
+const STORAGE_KEY = "aungFinanceAdvancedV3";
 
-const KEY = "aungFinanceV3";
-
-let transactions = [];
-
-try{
- transactions = JSON.parse(
-  localStorage.getItem(KEY) || "[]"
- );
-
- if(!Array.isArray(transactions)){
-  transactions = [];
- }
-}catch(e){
- transactions = [];
-}
-
-function save(){
- localStorage.setItem(
-  KEY,
-  JSON.stringify(transactions)
- );
-}
-
-// =================================
-// 2. DATE & MONEY
-// =================================
-
-function today(){
-
- const d = new Date();
-
- return d.getFullYear()+"-"+
- String(d.getMonth()+1).padStart(2,"0")+"-"+
- String(d.getDate()).padStart(2,"0");
-
-}
-
-function money(n){
-
- return Number(n).toLocaleString("en-US")+" ကျပ်";
-
-}
-
-// =================================
-// 3. CATEGORIES
-// =================================
-
-const categories = {
-
+const defaultCategories = {
+ income:["လစာ","အပိုဝင်ငွေ","လုပ်ငန်းဝင်ငွေ","အခြားဝင်ငွေ"],
  expense:[
   "အစားအသောက်",
   "အိမ်စရိတ် / မီတာ / ရေ",
@@ -486,14 +522,6 @@ const categories = {
   "အိမ်သုံးပစ္စည်း",
   "အခြား"
  ],
-
- income:[
-  "လစာ",
-  "အပိုဝင်ငွေ",
-  "လုပ်ငန်းဝင်ငွေ",
-  "အခြားဝင်ငွေ"
- ],
-
  saving:[
   "ဘဏ်စုငွေ",
   "လက်ငင်းစုငွေ",
@@ -501,473 +529,804 @@ const categories = {
   "အိမ်ဝယ်ရန်စုငွေ",
   "အခြားစုငွေ"
  ]
-
 };
 
-function updateCategories(){
-
- const type = $("type").value;
-
- $("category").innerHTML =
- categories[type].map(x=>
-  `<option>${x}</option>`
- ).join("");
-
-}
-
-// =================================
-// 4. SAFE TEXT
-// =================================
-
-function safe(text){
-
- return String(text).replace(/[&<>"']/g,c=>({
-
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
-
- }[c]));
-
-}
-
-// =================================
-// 5. DASHBOARD
-// =================================
-
-function render(){
-
- const month = $("month").value;
-
- const list = transactions.filter(x=>
-  x.date && x.date.startsWith(month)
- );
-
- let income = 0;
- let expense = 0;
- let saving = 0;
-
- list.forEach(x=>{
-
-  if(x.type==="income"){
-   income += Number(x.amount);
-  }
-
-  if(x.type==="expense"){
-   expense += Number(x.amount);
-  }
-
-  if(x.type==="saving"){
-   saving += Number(x.amount);
-  }
-
- });
-
- $("incomeTotal").textContent = money(income);
- $("expenseTotal").textContent = money(expense);
- $("savingTotal").textContent = money(saving);
-
- $("balance").textContent =
-  money(income-expense-saving);
-
- const goal = Number($("goal").value)||0;
-
- const percent = goal > 0
-  ? Math.min(100,saving/goal*100)
-  : 0;
-
- $("goalBar").style.width = percent+"%";
-
- $("goalText").textContent =
-  "စုငွေ "+money(saving)+
-  " / Target "+money(goal)+
-  " ("+Math.round(percent)+"%)";
-
- // RECORD FILTER
-
- const filter = $("filter").value;
-
- const search =
-  $("search").value.toLowerCase();
-
- const rows = list.filter(x=>{
-
-  const matchType =
-   filter==="all" || x.type===filter;
-
-  const matchSearch =
-   (x.category+" "+x.note)
-   .toLowerCase()
-   .includes(search);
-
-  return matchType && matchSearch;
-
- }).sort((a,b)=>
-  b.date.localeCompare(a.date) ||
-  Number(b.id)-Number(a.id)
- );
-
- $("records").innerHTML = rows.map(x=>`
-
- <tr>
-
-  <td>${safe(x.date)}</td>
-
-  <td>${safe(
-   x.type==="income"?"ဝင်ငွေ":
-   x.type==="saving"?"စုငွေ":
-   "အသုံးစရိတ်"
-  )}</td>
-
-  <td>
-   ${safe(x.category)}
-   <br>
-   <span class="small">${safe(x.note||"")}</span>
-  </td>
-
-  <td class="right">
-   ${money(x.amount)}
-  </td>
-
-  <td>
-   <button class="danger"
-    data-id="${safe(x.id)}">
-    ဖျက်
-   </button>
-  </td>
-
- </tr>
-
- `).join("");
-
- $("empty").style.display =
-  rows.length ? "none":"block";
-
-}
-
-// =================================
-// 6. ADD TRANSACTION
-// =================================
-
-$("entryForm").addEventListener(
- "submit",
- function(e){
-
-  e.preventDefault();
-
-  const amount = Number($("amount").value);
-
-  const type = $("type").value;
-
-  const date = $("date").value;
-
-  if(!date){
-   alert("နေ့စွဲ ဖြည့်ပါ");
-   return;
-  }
-
-  if(!Number.isFinite(amount)||amount<=0){
-   alert("ငွေပမာဏ မှန်ကန်စွာ ဖြည့်ပါ");
-   return;
-  }
-
-  // EXPENSE ALERT
-
-  if(type==="expense"){
-
-   const approved = confirm(
-
-    "⚠️ မလိုအပ်တာ မဝယ်ရန် သတိပေးချက်\n\n"+
-
-    "ဒီပစ္စည်းက တကယ်လိုအပ်ပါသလား?\n\n"+
-
-    "1. မဝယ်ဘဲ နေလို့ရသလား?\n"+
-    "2. ဒီငွေကို စုငွေအဖြစ် ထားလို့ရသလား?\n"+
-    "3. မိသားစုအတွက် ပိုအရေးကြီးတာ ရှိသလား?\n\n"+
-
-    "အသုံးစရိတ်အဖြစ် ဆက်လက်မှတ်တမ်းတင်မလား?"
-
-   );
-
-   if(!approved){
-    return;
-   }
-
-  }
-
-  const item = {
-
-   id:Date.now()+"_"+Math.random().toString(36).slice(2,8),
-
-   date:date,
-
-   type:type,
-
-   category:$("category").value,
-
-   amount:amount,
-
-   note:$("note").value.trim()
-
-  };
-
-  transactions.push(item);
-
-  save();
-
-  $("amount").value="";
-  $("note").value="";
-  $("date").value=today();
-
-  render();
-
-  $("amount").focus();
-
-  alert("စာရင်းသွင်းပြီးပါပြီ");
-
+const defaultBudgets = {
+ "အစားအသောက်":350000,
+ "အိမ်စရိတ် / မီတာ / ရေ":150000,
+ "သွားလာရေး / ဆီဖိုး":150000,
+ "မိသားစု / ကလေး":200000,
+ "ဖုန်း / အင်တာနက်":100000,
+ "အရေးပေါ်":50000
+};
+
+let db = {
+ transactions:[],
+ budgets:{...defaultBudgets},
+ debts:[],
+ settings:{
+  incomeGoal:1500000,
+  savingGoal:500000
  }
-);
-
-// =================================
-// 7. DELETE RECORD
-// =================================
-
-$("records").addEventListener(
- "click",
- function(e){
-
-  const btn = e.target.closest("[data-id]");
-
-  if(!btn)return;
-
-  if(confirm("ဒီစာရင်းကို ဖျက်မှာ သေချာပါသလား?")){
-
-   transactions = transactions.filter(x=>
-    String(x.id)!==btn.dataset.id
-   );
-
-   save();
-   render();
-
-  }
-
- }
-);
-
-// =================================
-// 8. DAILY REMINDER
-// =================================
-
-function dailyMoneyReminder(){
-
- const currentDate = today();
-
- const lastAlert =
-  localStorage.getItem("moneyReminderDate");
-
- if(lastAlert!==currentDate){
-
-  alert(
-
-   "💰 DAILY FINANCIAL REMINDER\n\n"+
-
-   "မလိုအပ်တာတွေ မဝယ်ပါနှင့်။\n\n"+
-
-   "ဝယ်ယူမီ ကိုယ့်ကိုယ်ကို မေးပါ။\n\n"+
-
-   "1. တကယ်လိုအပ်သလား?\n"+
-   "2. မဝယ်ဘဲ နေလို့ရသလား?\n"+
-   "3. ဒီငွေကို စုငွေအဖြစ် ထားလို့ရသလား?\n\n"+
-
-   "သင့်မိသားစုအနာဂတ်အတွက် ငွေကို စနစ်တကျ သုံးစွဲပါ။"
-
-  );
-
-  localStorage.setItem(
-   "moneyReminderDate",
-   currentDate
-  );
-
- }
-
-}
-
-// =================================
-// 9. CSV EXPORT
-// =================================
-
-$("csv").onclick = function(){
-
- const month = $("month").value;
-
- const list = transactions.filter(x=>
-  x.date.startsWith(month)
- );
-
- const data = [
-
-  ["Date","Type","Category","Note","Amount"],
-
-  ...list.map(x=>[
-   x.date,
-   x.type,
-   x.category,
-   x.note,
-   x.amount
-  ])
-
- ];
-
- const csv = "\uFEFF"+data.map(row=>
-  row.map(v=>
-   '"'+String(v).replace(/"/g,'""')+'"'
-  ).join(",")
- ).join("\n");
-
- download(
-  csv,
-  "aung-finance-records.csv",
-  "text/csv"
- );
-
 };
 
-// =================================
-// 10. JSON BACKUP
-// =================================
-
-$("backup").onclick = function(){
-
- download(
-  JSON.stringify(transactions,null,2),
-  "aung-finance-backup.json",
-  "application/json"
- );
-
-};
-
-// =================================
-// 11. RESTORE BACKUP
-// =================================
-
-$("restore").onclick = function(){
-
- $("file").click();
-
-};
-
-$("file").onchange = async function(e){
-
- const file = e.target.files[0];
-
- if(!file)return;
-
+function loadData(){
  try{
-
-  const data = JSON.parse(
-   await file.text()
-  );
-
-  if(!Array.isArray(data)){
-   throw new Error("Invalid file");
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   db={
+    ...db,
+    ...parsed,
+    transactions:Array.isArray(parsed.transactions)?parsed.transactions:[],
+    budgets:parsed.budgets||{...defaultBudgets},
+    debts:Array.isArray(parsed.debts)?parsed.debts:[],
+    settings:{...db.settings,...(parsed.settings||{})}
+   };
+  }else{
+   // Import older tracker records if available
+   const old=localStorage.getItem("aungFinanceV3");
+   if(old){
+    const parsed=JSON.parse(old);
+    if(Array.isArray(parsed))db.transactions=parsed;
+   }else{
+    const older=localStorage.getItem("aungFinanceV2");
+    if(older){
+     const parsed=JSON.parse(older);
+     if(Array.isArray(parsed))db.transactions=parsed;
+    }
+   }
+   saveData();
   }
-
-  const valid = data.every(x=>
-   x &&
-   x.date &&
-   ["income","expense","saving"].includes(x.type) &&
-   Number.isFinite(Number(x.amount)) &&
-   Number(x.amount)>0
-  );
-
-  if(!valid){
-   throw new Error("Invalid records");
-  }
-
-  if(confirm(
-   "လက်ရှိစာရင်းအားလုံးကို Backup ဖိုင်ဖြင့် အစားထိုးမလား?"
-  )){
-
-   transactions = data;
-
-   save();
-
-   render();
-
-   alert("Backup ပြန်ထည့်ပြီးပါပြီ");
-
-  }
-
- }catch(err){
-
-  alert("Backup ဖိုင် မှားနေပါသည်");
-
+ }catch(e){
+  console.error("Data load error",e);
  }
-
- $("file").value="";
-
-};
-
-// =================================
-// 12. DOWNLOAD HELPER
-// =================================
-
-function download(content,name,type){
-
- const blob = new Blob(
-  [content],
-  {type:type+";charset=utf-8"}
- );
-
- const url = URL.createObjectURL(blob);
-
- const a = document.createElement("a");
-
- a.href = url;
- a.download = name;
-
- document.body.appendChild(a);
- a.click();
- a.remove();
-
- setTimeout(()=>
-  URL.revokeObjectURL(url),1000
- );
-
 }
 
-// =================================
-// 13. EVENT LISTENERS
-// =================================
+function saveData(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+}
 
-$("type").addEventListener(
- "change",
- updateCategories
-);
+function uid(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+}
 
-["month","filter","search","goal"].forEach(id=>{
+// ========================================
+// 2. GENERAL HELPERS
+// ========================================
 
- $(id).addEventListener("input",render);
+function today(){
+ const d=new Date();
+ return d.getFullYear()+"-"+
+  String(d.getMonth()+1).padStart(2,"0")+"-"+
+  String(d.getDate()).padStart(2,"0");
+}
 
+function currentMonth(){
+ return today().slice(0,7);
+}
+
+function money(n){
+ return Math.round(Number(n)||0).toLocaleString("en-US")+" Ks";
+}
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function downloadFile(content,name,type){
+ const blob=new Blob([content],{type:type+";charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function monthTransactions(month){
+ return db.transactions.filter(t=>t.date&&t.date.startsWith(month));
+}
+
+function sum(list,fn){
+ return list.reduce((total,x)=>total+Number(fn(x)||0),0);
+}
+
+// ========================================
+// 3. NAVIGATION
+// ========================================
+
+document.querySelectorAll("[data-tab]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  $(btn.dataset.tab).classList.add("active");
+  if(btn.dataset.tab==="reports")generateReport();
+  if(btn.dataset.tab==="budgets")renderBudgets();
+  if(btn.dataset.tab==="debts")renderDebts();
+ });
 });
 
-// =================================
-// 14. START APP
-// =================================
+// ========================================
+// 4. CATEGORY SELECTORS
+// ========================================
 
-$("date").value = today();
+function fillCategories(){
+ const type=$("txType").value;
+ $("txCategory").innerHTML=defaultCategories[type]
+  .map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("");
 
-$("month").value = today().slice(0,7);
+ const expenses=defaultCategories.expense;
+ $("budgetCategory").innerHTML=expenses
+  .map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("");
+}
 
-updateCategories();
+$("txType").addEventListener("change",fillCategories);
 
-render();
+// ========================================
+// 5. TRANSACTIONS
+// ========================================
 
-dailyMoneyReminder();
+function resetTxForm(){
+ $("txForm").reset();
+ $("editId").value="";
+ $("txDate").value=today();
+ $("txSubmit").textContent="＋ Add Transaction";
+ fillCategories();
+}
+
+$("cancelEdit").addEventListener("click",resetTxForm);
+
+$("txForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const id=$("editId").value;
+ const type=$("txType").value;
+ const amount=Number($("txAmount").value);
+ const date=$("txDate").value;
+ const category=$("txCategory").value;
+
+ if(!date||!Number.isFinite(amount)||amount<=0){
+  alert("နေ့စွဲနှင့် ငွေပမာဏကို မှန်ကန်စွာ ဖြည့်ပါ။");
+  return;
+ }
+
+ if(type==="expense"&&!id){
+  const approved=confirm(
+   "⚠️ မလိုအပ်တာ မဝယ်ရန် သတိပေးချက်\n\n"+
+   "ဒီအသုံးစရိတ်က တကယ်လိုအပ်ပါသလား?\n"+
+   "မဝယ်ဘဲ နေလို့ရပါသလား?\n"+
+   "ဒီငွေကို စုငွေအဖြစ် ထားနိုင်ပါသလား?\n\n"+
+   "ဆက်လက်စာရင်းသွင်းမလား?"
+  );
+  if(!approved)return;
+ }
+
+ const item={
+  id:id||uid(),
+  date,type,category,amount,
+  method:$("txMethod").value,
+  note:$("txNote").value.trim()
+ };
+
+ if(id){
+  const index=db.transactions.findIndex(x=>String(x.id)===String(id));
+  if(index>=0)db.transactions[index]=item;
+ }else{
+  db.transactions.push(item);
+ }
+
+ saveData();
+ resetTxForm();
+ renderAll();
+ alert("စာရင်းသိမ်းဆည်းပြီးပါပြီ။");
+});
+
+function editTransaction(id){
+ const t=db.transactions.find(x=>String(x.id)===String(id));
+ if(!t)return;
+
+ $("editId").value=t.id;
+ $("txDate").value=t.date;
+ $("txType").value=t.type;
+ fillCategories();
+
+ if(![...$("txCategory").options].some(o=>o.value===t.category)){
+  $("txCategory").add(new Option(t.category,t.category));
+ }
+ $("txCategory").value=t.category;
+ $("txAmount").value=t.amount;
+ $("txMethod").value=t.method||"Cash";
+ $("txNote").value=t.note||"";
+ $("txSubmit").textContent="Update Transaction";
+
+ showTab("transactions");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteTransaction(id){
+ if(!confirm("ဒီစာရင်းကို ဖျက်မှာ သေချာပါသလား?"))return;
+ db.transactions=db.transactions.filter(x=>String(x.id)!==String(id));
+ saveData();renderAll();
+}
+
+function showTab(name){
+ document.querySelectorAll("[data-tab]").forEach(x=>{
+  x.classList.toggle("active",x.dataset.tab===name);
+ });
+ document.querySelectorAll(".section").forEach(x=>{
+  x.classList.toggle("active",x.id===name);
+ });
+}
+
+function renderTransactions(){
+ const month=$("txMonth").value||currentMonth();
+ const filter=$("txFilter").value;
+ const search=$("txSearch").value.toLowerCase();
+
+ const list=monthTransactions(month).filter(t=>{
+  const matchType=filter==="all"||t.type===filter;
+  const matchText=(t.category+" "+t.note+" "+t.method).toLowerCase().includes(search);
+  return matchType&&matchText;
+ }).sort((a,b)=>b.date.localeCompare(a.date));
+
+ $("txRows").innerHTML=list.map(t=>`
+ <tr>
+  <td>${escapeHTML(t.date)}</td>
+  <td>${t.type==="income"?"ဝင်ငွေ":t.type==="saving"?"စုငွေ":"အသုံးစရိတ်"}</td>
+  <td>${escapeHTML(t.category)}<br><span class="small">${escapeHTML(t.note||"")}</span></td>
+  <td class="right">${money(t.amount)}</td>
+  <td class="no-print">
+   <button class="btn-blue" data-edit-tx="${escapeHTML(t.id)}">Edit</button>
+   <button class="btn-red" data-delete-tx="${escapeHTML(t.id)}">Delete</button>
+  </td>
+ </tr>`).join("");
+
+ $("txEmpty").style.display=list.length?"none":"block";
+}
+
+$("txRows").addEventListener("click",e=>{
+ const edit=e.target.closest("[data-edit-tx]");
+ const del=e.target.closest("[data-delete-tx]");
+ if(edit)editTransaction(edit.dataset.editTx);
+ if(del)deleteTransaction(del.dataset.deleteTx);
+});
+
+["txMonth","txFilter","txSearch"].forEach(id=>{
+ $(id).addEventListener("input",renderTransactions);
+});
+
+// ========================================
+// 6. DASHBOARD
+// ========================================
+
+function calculateMonth(month){
+ const list=monthTransactions(month);
+ return {
+  list,
+  income:sum(list.filter(x=>x.type==="income"),x=>x.amount),
+  expense:sum(list.filter(x=>x.type==="expense"),x=>x.amount),
+  saving:sum(list.filter(x=>x.type==="saving"),x=>x.amount)
+ };
+}
+
+function renderDashboard(){
+ const month=$("dashMonth").value||currentMonth();
+ const d=calculateMonth(month);
+ const balance=d.income-d.expense-d.saving;
+
+ $("dIncome").textContent=money(d.income);
+ $("dExpense").textContent=money(d.expense);
+ $("dSaving").textContent=money(d.saving);
+ $("dBalance").textContent=money(balance);
+
+ const goal=Number($("savingGoal").value)||0;
+ const pct=goal?Math.min(100,d.saving/goal*100):0;
+ $("savingBar").style.width=pct+"%";
+ $("savingBar").className="bar "+(pct>=100?"":pct>=50?"warn":"");
+ $("savingProgressText").textContent=
+  money(d.saving)+" / "+money(goal)+" ("+Math.round(pct)+"%)";
+
+ $("dashSummary").innerHTML=`
+  <div class="report-line"><span>ဝင်ငွေ</span><strong class="green">${money(d.income)}</strong></div>
+  <div class="report-line"><span>အသုံးစရိတ်</span><strong class="red">${money(d.expense)}</strong></div>
+  <div class="report-line"><span>စုငွေ</span><strong class="blue">${money(d.saving)}</strong></div>
+  <div class="report-line"><span>လက်ကျန်</span><strong>${money(balance)}</strong></div>
+  <div class="report-line"><span>စုငွေရာခိုင်နှုန်း (ဝင်ငွေအပေါ်)</span><strong>${d.income?Math.round(d.saving/d.income*100):0}%</strong></div>
+ `;
+
+ const recent=[...d.list].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ $("recentRows").innerHTML=recent.map(t=>`
+  <tr>
+   <td>${escapeHTML(t.date)}</td>
+   <td>${t.type==="income"?"ဝင်ငွေ":t.type==="saving"?"စုငွေ":"အသုံးစရိတ်"}</td>
+   <td>${escapeHTML(t.category)}</td>
+   <td class="right">${money(t.amount)}</td>
+  </tr>
+ `).join("");
+
+ renderWarnings(month);
+}
+
+// ========================================
+// 7. BUDGET ALERT
+// ========================================
+
+$("budgetForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const category=$("budgetCategory").value;
+ const amount=Number($("budgetAmount").value);
+ if(!Number.isFinite(amount)||amount<0){
+  alert("Budget ပမာဏ မှန်ကန်စွာထည့်ပါ");
+  return;
+ }
+ db.budgets[category]=amount;
+ saveData();
+ $("budgetAmount").value="";
+ renderAll();
+ alert("Budget သိမ်းဆည်းပြီးပါပြီ");
+});
+
+function categorySpent(month,category){
+ return sum(
+  monthTransactions(month).filter(t=>t.type==="expense"&&t.category===category),
+  t=>t.amount
+ );
+}
+
+function budgetStatus(spent,budget){
+ if(budget<=0)return {label:"Budget မသတ်မှတ်ရသေး",cls:"orange"};
+ const p=spent/budget*100;
+ if(p>=100)return {label:"Budget ကျော်လွန်နေပါပြီ",cls:"red"};
+ if(p>=80)return {label:"သတိထားပါ – 80% ကျော်",cls:"orange"};
+ return {label:"Budget အတွင်းရှိနေသည်",cls:"green"};
+}
+
+function renderBudgets(){
+ const month=$("dashMonth").value||currentMonth();
+ const entries=Object.entries(db.budgets);
+
+ $("budgetList").innerHTML=entries.map(([cat,budget])=>{
+  const spent=categorySpent(month,cat);
+  const pct=budget?Math.min(100,spent/budget*100):0;
+  const status=budgetStatus(spent,budget);
+  const remaining=budget-spent;
+  return `
+   <div class="budget-row">
+    <div class="budget-head">
+     <strong>${escapeHTML(cat)}</strong>
+     <span>${money(spent)} / ${money(budget)}</span>
+    </div>
+    <div class="progress">
+     <div class="bar ${pct>=100?"danger":pct>=80?"warn":""}" style="width:${pct}%"></div>
+    </div>
+    <div class="budget-head">
+     <span class="pill ${status.cls}">${status.label}</span>
+     <span class="${remaining<0?"red":"green"}">${remaining>=0?"ကျန် "+money(remaining):"ကျော် "+money(-remaining)}</span>
+    </div>
+    <div class="actions no-print">
+     <button class="btn-light" data-edit-budget="${escapeHTML(cat)}">Edit Budget</button>
+     <button class="btn-red" data-remove-budget="${escapeHTML(cat)}">Remove</button>
+    </div>
+   </div>
+  `;
+ }).join("")||'<div class="empty">Budget မရှိသေးပါ</div>';
+}
+
+function renderWarnings(month){
+ const alerts=[];
+ Object.entries(db.budgets).forEach(([cat,budget])=>{
+  const spent=categorySpent(month,cat);
+  if(budget>0&&spent>=budget){
+   alerts.push(`<div class="report-line"><span>${escapeHTML(cat)}</span><strong class="red">Budget ကျော် ${money(spent-budget)}</strong></div>`);
+  }else if(budget>0&&spent>=budget*.8){
+   alerts.push(`<div class="report-line"><span>${escapeHTML(cat)}</span><strong class="orange">80% ကျော်သုံးပြီးပါပြီ</strong></div>`);
+  }
+ });
+ $("dashWarnings").innerHTML=alerts.join("")||'<p class="small">လက်ရှိ Budget သတိပေးချက် မရှိသေးပါ။</p>';
+}
+
+$("budgetList").addEventListener("click",e=>{
+ const edit=e.target.closest("[data-edit-budget]");
+ const remove=e.target.closest("[data-remove-budget]");
+ if(edit){
+  $("budgetCategory").value=edit.dataset.editBudget;
+  $("budgetAmount").value=db.budgets[edit.dataset.editBudget];
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+ if(remove){
+  const cat=remove.dataset.removeBudget;
+  if(confirm(cat+" Budget ကို ဖယ်ရှားမလား?")){
+   delete db.budgets[cat];saveData();renderAll();
+  }
+ }
+});
+
+// ========================================
+// 8. DEBT MANAGEMENT
+// ========================================
+
+$("debtForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const id=$("debtEditId").value;
+ const amount=Number($("debtAmount").value);
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("အကြွေးပမာဏ မှန်ကန်စွာ ဖြည့်ပါ");return;
+ }
+
+ const old=id?db.debts.find(x=>String(x.id)===String(id)):null;
+ const debt={
+  id:id||uid(),
+  type:$("debtType").value,
+  person:$("debtPerson").value.trim(),
+  amount,
+  paid:old?Number(old.paid||0):0,
+  due:$("debtDue").value,
+  note:$("debtNote").value.trim()
+ };
+
+ if(debt.amount<debt.paid){
+  alert("အကြွေးပမာဏသည် ယခင်ပြန်ဆပ်ပြီးငွေထက် နည်း၍မရပါ");return;
+ }
+
+ if(id){
+  const i=db.debts.findIndex(x=>String(x.id)===String(id));
+  if(i>=0)db.debts[i]=debt;
+ }else db.debts.push(debt);
+
+ saveData();resetDebtForm();renderAll();
+ alert("အကြွေးစာရင်း သိမ်းဆည်းပြီးပါပြီ");
+});
+
+function resetDebtForm(){
+ $("debtForm").reset();
+ $("debtEditId").value="";
+}
+
+$("cancelDebtEdit").addEventListener("click",resetDebtForm);
+
+function renderDebts(){
+ const owed=sum(db.debts.filter(x=>x.type==="owed"),x=>x.amount-x.paid);
+ const rec=sum(db.debts.filter(x=>x.type==="receivable"),x=>x.amount-x.paid);
+ $("debtOwedTotal").textContent=money(owed);
+ $("debtReceiveTotal").textContent=money(rec);
+
+ $("debtRows").innerHTML=db.debts.map(d=>{
+  const remain=Math.max(0,d.amount-d.paid);
+  return `
+   <tr>
+    <td>${d.type==="owed"?"ပြန်ဆပ်ရန်":"ပြန်ရရန်"}</td>
+    <td>${escapeHTML(d.person)}<br><span class="small">${escapeHTML(d.note||"")}</span></td>
+    <td>${money(d.amount)}<br><span class="small">ဆပ်ပြီး ${money(d.paid)}</span></td>
+    <td><strong>${money(remain)}</strong></td>
+    <td>${escapeHTML(d.due||"-")}</td>
+    <td class="no-print">
+     <button class="btn-blue" data-edit-debt="${escapeHTML(d.id)}">Edit</button>
+     <button class="btn-orange" data-pay-debt="${escapeHTML(d.id)}">Payment</button>
+     <button class="btn-red" data-delete-debt="${escapeHTML(d.id)}">Delete</button>
+    </td>
+   </tr>`;
+ }).join("");
+
+ $("debtEmpty").style.display=db.debts.length?"none":"block";
+}
+
+function editDebt(id){
+ const d=db.debts.find(x=>String(x.id)===String(id));
+ if(!d)return;
+ $("debtEditId").value=d.id;
+ $("debtType").value=d.type;
+ $("debtPerson").value=d.person;
+ $("debtAmount").value=d.amount;
+ $("debtDue").value=d.due||"";
+ $("debtNote").value=d.note||"";
+ showTab("debts");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function payDebt(id){
+ const d=db.debts.find(x=>String(x.id)===String(id));
+ if(!d)return;
+ const remain=d.amount-d.paid;
+ if(remain<=0){alert("ဒီအကြွေးကို အပြည့်အဝ ရှင်းပြီးပါပြီ");return;}
+
+ const val=prompt("ငွေပေးချေသည့် ပမာဏ (ကျန်ငွေ "+money(remain)+")");
+ if(val===null)return;
+ const amount=Number(val);
+ if(!Number.isFinite(amount)||amount<=0||amount>remain){
+  alert("ပမာဏ မှန်ကန်စွာထည့်ပါ။ ကျန်ငွေထက် မပိုရပါ။");return;
+ }
+
+ const approved=confirm("ဒီ Payment ကို မှတ်တမ်းတင်မလား?");
+ if(!approved)return;
+
+ d.paid+=amount;
+
+ // Cash paid to settle debt is an expense.
+ // Money received from a debtor is recorded as income.
+ db.transactions.push({
+  id:uid(),
+  date:today(),
+  type:d.type==="owed"?"expense":"income",
+  category:d.type==="owed"?"အကြွေး / အရစ်ကျ":"အကြွေးပြန်ရငွေ",
+  amount,
+  method:"Cash",
+  note:"Debt Payment – "+d.person
+ });
+
+ saveData();renderAll();
+ alert("Debt Payment မှတ်တမ်းတင်ပြီးပါပြီ");
+}
+
+$("debtRows").addEventListener("click",e=>{
+ const edit=e.target.closest("[data-edit-debt]");
+ const pay=e.target.closest("[data-pay-debt]");
+ const del=e.target.closest("[data-delete-debt]");
+ if(edit)editDebt(edit.dataset.editDebt);
+ if(pay)payDebt(pay.dataset.payDebt);
+ if(del){
+  if(confirm("ဒီအကြွေးစာရင်းကို ဖျက်မလား?")){
+   db.debts=db.debts.filter(x=>String(x.id)!==del.dataset.deleteDebt);
+   saveData();renderAll();
+  }
+ }
+});
+
+// ========================================
+// 9. MONTHLY REPORT
+// ========================================
+
+function generateReport(){
+ const month=$("reportMonth").value||currentMonth();
+ const d=calculateMonth(month);
+ const balance=d.income-d.expense-d.saving;
+
+ const expenses=d.list.filter(x=>x.type==="expense");
+ const byCat={};
+ expenses.forEach(x=>{
+  byCat[x.category]=(byCat[x.category]||0)+Number(x.amount);
+ });
+
+ const categories=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+ const top=categories[0];
+
+ const rows=categories.map(([cat,value])=>`
+  <div class="report-line">
+   <span>${escapeHTML(cat)}</span>
+   <strong>${money(value)}</strong>
+  </div>
+ `).join("");
+
+ $("reportResult").innerHTML=`
+  <div class="notice">
+   <strong>Report Period: ${escapeHTML(month)}</strong>
+   <p class="small">Aung Finance Tracker – Monthly Review</p>
+  </div>
+
+  <div class="grid grid2">
+   <div class="metric"><div class="metric-label">Total Income</div><div class="metric-value green">${money(d.income)}</div></div>
+   <div class="metric"><div class="metric-label">Total Expense</div><div class="metric-value red">${money(d.expense)}</div></div>
+   <div class="metric"><div class="metric-label">Total Saving</div><div class="metric-value blue">${money(d.saving)}</div></div>
+   <div class="metric"><div class="metric-label">Net Balance</div><div class="metric-value">${money(balance)}</div></div>
+  </div>
+
+  <h3 style="margin-top:18px">Expense Breakdown</h3>
+  ${rows||'<p class="small">အသုံးစရိတ်စာရင်းမရှိသေးပါ။</p>'}
+
+  <div class="report-line"><span>Transaction Count</span><strong>${d.list.length}</strong></div>
+  <div class="report-line"><span>အများဆုံးသုံးစွဲသည့် Category</span><strong>${top?escapeHTML(top[0]):"-"}</strong></div>
+  <div class="report-line"><span>Saving Rate</span><strong>${d.income?Math.round(d.saving/d.income*100):0}%</strong></div>
+
+  <h3 style="margin-top:18px">Financial Review</h3>
+  <p class="small">
+   ဝင်ငွေ: ${money(d.income)}<br>
+   အသုံးစရိတ်: ${money(d.expense)}<br>
+   စုငွေ: ${money(d.saving)}<br>
+   လက်ကျန်: ${money(balance)}
+  </p>
+ `;
+}
+
+$("makeReport").addEventListener("click",generateReport);
+$("reportMonth").addEventListener("change",generateReport);
+
+// PDF uses the browser's print dialog; choose "Save as PDF".
+$("pdfExport").addEventListener("click",()=>{
+ generateReport();
+ window.print();
+});
+
+// ========================================
+// 10. SETTINGS
+// ========================================
+
+function loadSettings(){
+ $("incomeGoal").value=db.settings.incomeGoal;
+ $("settingSavingGoal").value=db.settings.savingGoal;
+ $("savingGoal").value=db.settings.savingGoal;
+}
+
+$("saveSettings").addEventListener("click",()=>{
+ const income=Number($("incomeGoal").value);
+ const saving=Number($("settingSavingGoal").value);
+ if(income<0||saving<0||!Number.isFinite(income)||!Number.isFinite(saving)){
+  alert("ပမာဏ မှန်ကန်စွာ ဖြည့်ပါ");return;
+ }
+ db.settings.incomeGoal=income;
+ db.settings.savingGoal=saving;
+ saveData();
+ $("savingGoal").value=saving;
+ renderAll();
+ alert("Settings သိမ်းဆည်းပြီးပါပြီ");
+});
+
+$("savingGoal").addEventListener("change",()=>{
+ const n=Number($("savingGoal").value);
+ if(n<0||!Number.isFinite(n))return;
+ db.settings.savingGoal=n;
+ $("settingSavingGoal").value=n;
+ saveData();renderDashboard();
+});
+
+// ========================================
+// 11. BACKUP / RESTORE
+// ========================================
+
+$("backupBtn").addEventListener("click",()=>{
+ downloadFile(
+  JSON.stringify(db,null,2),
+  "Aung-Finance-Backup-"+today()+".json",
+  "application/json"
+ );
+});
+
+$("restoreBtn").addEventListener("click",()=>$("restoreFile").click());
+
+$("restoreFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  const imported=JSON.parse(await file.text());
+  if(!imported||!Array.isArray(imported.transactions)||
+     !Array.isArray(imported.debts)||typeof imported.budgets!=="object"){
+   throw new Error("Invalid backup");
+  }
+  if(!confirm("လက်ရှိ App Data ကို Backup ဖိုင်ဖြင့် အစားထိုးမလား?"))return;
+  db={
+   transactions:imported.transactions,
+   budgets:imported.budgets||{},
+   debts:imported.debts||[],
+   settings:{...db.settings,...(imported.settings||{})}
+  };
+  saveData();loadSettings();renderAll();
+  alert("Backup ပြန်ထည့်ပြီးပါပြီ");
+ }catch(err){
+  alert("Backup ဖိုင် မမှန်ကန်ပါ။");
+ }finally{
+  e.target.value="";
+ }
+});
+
+$("csvAllBtn").addEventListener("click",()=>{
+ const rows=[
+  ["Date","Type","Category","Amount","Method","Note"],
+  ...db.transactions.map(t=>[
+   t.date,t.type,t.category,t.amount,t.method||"",t.note||""
+  ])
+ ];
+ const csv="\uFEFF"+rows.map(r=>
+  r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
+ ).join("\n");
+ downloadFile(csv,"Aung-Finance-All-Transactions.csv","text/csv");
+});
+
+$("clearAll").addEventListener("click",()=>{
+ const first=confirm("သတိပြုရန်။ App ထဲက စာရင်းအားလုံး ဖျက်မည်။ Backup ရှိပါသလား?");
+ if(!first)return;
+ const second=confirm("နောက်ဆုံးအတည်ပြုချက်။ Data အားလုံးကို အပြီးဖျက်မလား?");
+ if(!second)return;
+ localStorage.removeItem(STORAGE_KEY);
+ location.reload();
+});
+
+// ========================================
+// 12. DAILY REMINDER & BUDGET ALERT
+// ========================================
+
+function dailyReminder(){
+ const key="aungFinanceReminderDate";
+ if(localStorage.getItem(key)===today())return;
+
+ setTimeout(()=>{
+  alert(
+   "💰 DAILY FINANCIAL REMINDER\n\n"+
+   "မလိုအပ်တာတွေ မဝယ်ရန်။\n"+
+   "ဝယ်ယူမီ သေချာစဉ်းစားပါ။\n\n"+
+   "သင့်မိသားစုအနာဂတ်အတွက် စုဆောင်းပါ။"
+  );
+  localStorage.setItem(key,today());
+ },500);
+}
+
+function expenseBudgetConfirmation(category,amount,month){
+ const budget=Number(db.budgets[category]||0);
+ if(!budget)return true;
+
+ const spent=categorySpent(month,category);
+ const after=spent+amount;
+ if(after>budget){
+  return confirm(
+   "⚠️ BUDGET ALERT\n\n"+
+   category+"\n"+
+   "Budget: "+money(budget)+"\n"+
+   "လက်ရှိသုံးပြီး: "+money(spent)+"\n"+
+   "ဒီအသုံးစရိတ်ထည့်ပြီး: "+money(after)+"\n\n"+
+   "Budget ကျော်လွန်မည်။ ဆက်လုပ်မလား?"
+  );
+ }
+ if(after>=budget*.8){
+  return confirm(
+   "⚠️ BUDGET WARNING\n\n"+
+   category+" Budget ရဲ့ 80% ကျော်သွားပါမည်။\n"+
+   "ဆက်လက်စာရင်းသွင်းမလား?"
+  );
+ }
+ return true;
+}
+
+// ========================================
+// 13. GLOBAL RENDER
+// ========================================
+
+function renderAll(){
+ renderDashboard();
+ renderTransactions();
+ renderBudgets();
+ renderDebts();
+}
+
+["dashMonth"].forEach(id=>{
+ $(id).addEventListener("change",renderAll);
+});
+
+$("txMonth").value=currentMonth();
+$("dashMonth").value=currentMonth();
+$("reportMonth").value=currentMonth();
+$("txDate").value=today();
+
+// Replace the transaction form submit handler with budget pre-check.
+const originalSubmit=$("txForm").onsubmit;
+
+// Use a capture-phase validation listener to check budget before saving.
+$("txForm").addEventListener("submit",e=>{
+ const type=$("txType").value;
+ const id=$("editId").value;
+ if(type!=="expense"||id)return;
+
+ const amount=Number($("txAmount").value);
+ const date=$("txDate").value;
+ const category=$("txCategory").value;
+ if(!date||!Number.isFinite(amount)||amount<=0)return;
+
+ if(!expenseBudgetConfirmation(category,amount,date.slice(0,7))){
+  e.preventDefault();
+  e.stopImmediatePropagation();
+ }
+},true);
+
+// ========================================
+// 14. START
+// ========================================
+
+loadData();
+fillCategories();
+loadSettings();
+renderAll();
+dailyReminder();
 
 </script>
-
 </body>
 </html>
